@@ -118,6 +118,12 @@
       "file": "early-pan-cartoon.png",
       "illustrationType": "speculative-cartoon",
       "prompt": "Use case: scientific-educational\nAsset type: single transparent PNG cartoon cutout for an educational great-ape tree.\nSubject: one explicitly hypothetical early Pan ape, inspired loosely by shared chimpanzee and bonobo traits. This is a schematic visual extrapolation, not a reconstructed fossil animal; its posture, body, and coat are conjectural.\nComposition: whole body in clear side profile walking to the RIGHT, natural ape quadrupedal terrestrial posture, long arms, grasping feet, no tail, modest chimpanzee/bonobo-like muzzle, dark brown coat. Entire animal visible, single figure, generous clear margin around all extremities.\nStyle: friendly editorial cartoon, clearly cartoonish rather than photorealistic, clear dark outlines, simple muted watercolor/cel shading.\nBackground: genuinely transparent with actual alpha, clean cutout edges.\nAvoid: clothes, text, labels, question marks, scenery, floor, ground, shadows, frame, extra figures, photorealism."
+    },
+    {
+      "stem": "early-pan-cartoon-v2",
+      "file": "early-pan-cartoon-v2.png",
+      "illustrationType": "speculative-cartoon",
+      "prompt": "Use case: style-transfer\nEdit target: attached early Pan cartoon asset. Use the reference ONLY for walking-right quadrupedal pose and tailless ape identity. RADICALLY REPLACE its visual style and proportions.\nPrimary request: MUCH MORE cartoony, flat 2D Saturday-morning cartoon sticker. Very thick uniform dark outline, ONLY 4-5 flat solid colors, oversized rounded head and oversized rounded ears, big expressive simple eyes, small rounded torso, rubber-hose-like long arms, simplified chunky hands and grasping feet, playful friendly face, only 2-3 simple fur tufts total. Smooth simple silhouette and broad flat color regions.\nSubject: single whole-body tailless ape walking RIGHT in quadrupedal pose, loosely chimpanzee/bonobo inspired. Stylized proportions must clearly make this a speculative illustrative stand-in for hypothetical early Pan, not a realistic anatomical reconstruction.\nComposition: whole body visible with generous transparent margin. Retain actual transparent alpha background and clean cutout edges.\nStrictly avoid: fur strands, gradients, realistic muscles, painterly texture, realistic shading, detailed anatomy, clothes, text, question marks, scenery, floor, shadows, frames, extra figures. No realism whatsoever."
     }
   ]
 }

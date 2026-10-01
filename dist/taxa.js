@@ -191,7 +191,7 @@ window.TAXA = [
     summary: 'A cartoon stand-in for poorly documented early Pan history, not a discovered fossil species. Actual Pan teeth are known from the Middle Pleistocene Kapthurin Formation in Kenya; those much younger fossils do not reveal the body of an early Pan ancestor.',
     uncertainty: 'Placed around 4 Ma only to make the gap visible. That position is schematic and is not a discovery date, lineage-origin estimate or evidence of a particular animal.',
     reconstruction: 'Speculative cartoon extrapolation inspired by shared traits of living chimpanzees and bonobos. The body proportions, face, coat and walking posture are artistic guesses, not fossil-established anatomy. Living species are visual references, not unchanged ancestors, and this is not the human–Pan last common ancestor.',
-    sourceIds: ['panFossil', 'apeGenomes'], image: 'assets/early-pan-cartoon.png', illustrationType: 'speculative-cartoon'
+    sourceIds: ['panFossil', 'apeGenomes'], image: 'assets/early-pan-cartoon-v2.png', illustrationType: 'speculative-cartoon'
   }
 ];
 
