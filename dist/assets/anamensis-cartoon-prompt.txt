@@ -1,0 +1,7 @@
+Use case: scientific-educational
+Asset type: single transparent cartoon cutout for an educational great-ape tree.
+Input image: reference image for STYLE ONLY: thick bold cartoon outlines, simple brown color areas, expressive eyes, simplified rounded shapes. Do not copy the quadrupedal posture or chimpanzee identity.
+Primary request: one full-body Australopithecus anamensis, walking to the RIGHT on TWO LEGS in a clear side-view bipedal walking stride. A. anamensis lived approximately 4.2–3.8 million years ago; show habitual-biped-compatible lower legs and long climbing-compatible forearms hanging freely, small braincase, low forehead, and projecting face/jaw. This is an artistic educational cartoon: approximate soft tissue, coat, and proportions are illustrative rather than certain reconstructions.
+Style: very cartoony flat 2D Saturday-morning cartoon sticker, bold thick dark outlines, simple muted dark-brown coat and warm brown face, expressive simple eyes, simplified hands and feet, only sparse simple fur tufts; clear broadly flat color regions, no realistic fur strands or muscles.
+Composition: ONE individual, entire body and both feet visible with comfortable transparent margins. Upright two-legged gait with one leg forward and the other behind, head facing right, arms swinging naturally. No tail. Actual transparent alpha background, crisp cutout.
+Avoid: knuckle-walking, quadrupedal pose, modern human high forehead, clothes, props, tools, text, labels, numbers, scenery, background, floor, cast shadow, border, extra figures, photorealism.

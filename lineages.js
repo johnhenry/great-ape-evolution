@@ -42,14 +42,14 @@ window.LINEAGES = {
     "taxa": [
       "sahelanthropus"
     ],
-    "note": "One of the earliest proposed hominins in this collection. Its relation to the human\u2013Pan split remains debated, and none of the earlier illustrated apes is an established ancestor. Its reconstructed body and gait are especially uncertain."
+    "note": "One of the earliest proposed hominins in this collection. Its relation to the human–Pan split remains debated, and none of the earlier illustrated apes is an established ancestor. Its reconstructed body and gait are especially uncertain."
   },
   "orrorin": {
     "taxa": [
       "sahelanthropus",
       "orrorin"
     ],
-    "note": "Two early hominin candidates in approximate time order. Their fossil ranges overlap, and neither is established as the other's ancestor. Their exact positions near the human\u2013Pan split and details of locomotion remain debated."
+    "note": "Two early hominin candidates in approximate time order. Their fossil ranges overlap, and neither is established as the other's ancestor. Their exact positions near the human–Pan split and details of locomotion remain debated."
   },
   "ardipithecus": {
     "taxa": [
@@ -64,15 +64,17 @@ window.LINEAGES = {
       "sahelanthropus",
       "orrorin",
       "ardipithecus",
+      "anamensis",
       "afarensis"
     ],
-    "note": "Representative earlier hominin candidates and A. afarensis in approximate time order. Bipedality in A. afarensis is well supported, but these named fossils do not form a proven ancestral chain; Ardipithecus is not established as its direct ancestor."
+    "note": "Representative earlier hominins and A. afarensis in approximate time order. A close relationship between A. anamensis and A. afarensis is widely proposed, but they overlapped in time. The walking line does not establish simple replacement or a proven ancestor chain; Ardipithecus is not established as their direct ancestor."
   },
   "africanus": {
     "taxa": [
       "sahelanthropus",
       "orrorin",
       "ardipithecus",
+      "anamensis",
       "afarensis",
       "africanus"
     ],
@@ -83,6 +85,7 @@ window.LINEAGES = {
       "sahelanthropus",
       "orrorin",
       "ardipithecus",
+      "anamensis",
       "afarensis",
       "paranthropus"
     ],
@@ -93,6 +96,7 @@ window.LINEAGES = {
       "sahelanthropus",
       "orrorin",
       "ardipithecus",
+      "anamensis",
       "afarensis",
       "habilis"
     ],
@@ -103,6 +107,7 @@ window.LINEAGES = {
       "sahelanthropus",
       "orrorin",
       "ardipithecus",
+      "anamensis",
       "afarensis",
       "habilis",
       "erectus"
@@ -114,6 +119,7 @@ window.LINEAGES = {
       "sahelanthropus",
       "orrorin",
       "ardipithecus",
+      "anamensis",
       "afarensis",
       "habilis",
       "erectus",
@@ -126,6 +132,7 @@ window.LINEAGES = {
       "sahelanthropus",
       "orrorin",
       "ardipithecus",
+      "anamensis",
       "afarensis",
       "habilis",
       "erectus",
@@ -139,6 +146,7 @@ window.LINEAGES = {
       "sahelanthropus",
       "orrorin",
       "ardipithecus",
+      "anamensis",
       "afarensis",
       "habilis",
       "erectus",
@@ -152,6 +160,7 @@ window.LINEAGES = {
       "sahelanthropus",
       "orrorin",
       "ardipithecus",
+      "anamensis",
       "afarensis",
       "habilis",
       "erectus",
@@ -179,5 +188,14 @@ window.LINEAGES = {
       "early-pan"
     ],
     "note": "A schematic gap in early Pan history, illustrated with a speculative cartoon inspired by living chimpanzees and bonobos. No named fossil species, ancestral body or fossil date is established here. The illustration fills a visual gap, not a scientific one."
+  },
+  "anamensis": {
+    "taxa": [
+      "sahelanthropus",
+      "orrorin",
+      "ardipithecus",
+      "anamensis"
+    ],
+    "note": "Earlier hominin candidates provide context for A. anamensis. Its limb fossils support bipedality, while its precise ancestry remains unresolved. Ardipithecus is not an established direct ancestor. A. anamensis and the later-appearing A. afarensis overlapped in time; this is not a proven sequence of species replacing one another."
   }
 };

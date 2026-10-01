@@ -8,7 +8,7 @@ const NS='http://www.w3.org/2000/svg';
 const colors={pongine:'#a06535',gorillin:'#627b3e',panin:'#416f8b',hominin:'#934958'};
 const groupNames={pongine:'Orangutan relatives',gorillin:'Gorilla relatives',panin:'Pan relatives',hominin:'Human relatives'};
 const state={angle:0,spread:.50,auto:false,view:'depth',scale:'expanded',selected:'sapiens',visibleGroups:new Set(Object.keys(colors)),drag:null,selectionCount:0};
-const angles={ankarapithecus:-2.8,sivapithecus:-2.48,gigantopithecus:-2.76,pongo:-2.5,chororapithecus:-1.48,gorilla:-1.25,'early-pan':-.53,chimpanzee:-.35,bonobo:.35,sahelanthropus:.85,orrorin:1.1,ardipithecus:1.3,afarensis:1.65,africanus:1.38,paranthropus:1.15,habilis:1.85,erectus:2.25,heidelbergensis:1.65,neanderthalensis:1.1,denisovan:2.45,sapiens:1.75};
+const angles={ankarapithecus:-2.8,sivapithecus:-2.48,gigantopithecus:-2.76,pongo:-2.5,chororapithecus:-1.48,gorilla:-1.25,'early-pan':-.53,chimpanzee:-.35,bonobo:.35,sahelanthropus:.85,orrorin:1.1,ardipithecus:1.3,anamensis:1.5,afarensis:1.65,africanus:1.38,paranthropus:1.15,habilis:1.85,erectus:2.25,heidelbergensis:1.65,neanderthalensis:1.1,denisovan:2.45,sapiens:1.75};
 let width=1000,height=790,dirty=true,lastFrame=0,lastGesture=null;
 const elements=new Map();
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -24,7 +24,7 @@ function point(ma,theta){
 }
 function svgEl(tag,attrs,parent=svg){const el=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs))el.setAttribute(k,v);parent.appendChild(el);return el;}
 function pathBetween(ma1,theta1,ma2,theta2,attrs){const points=[];for(let i=0;i<=28;i++){const q=i/28,s=q*q*(3-2*q),p=point(ma1+(ma2-ma1)*q,theta1+(theta2-theta1)*s);points.push(`${i?'L':'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`);}return svgEl('path',{d:points.join(' '),fill:'none',...attrs});}
-function figure(t,detailed=false){const alt=detailed?(t.status==='hypothetical'?'Speculative cartoon of hypothetical early Pan, inspired by living chimpanzees and bonobos; anatomy unknown':`${t.name} interpretive reconstruction walking to the right`):'';return `<img src="${esc(t.image)}?v=20261001-final" alt="${esc(alt)}" draggable="false">`;}
+function figure(t,detailed=false){const alt=detailed?(t.status==='hypothetical'?'Speculative cartoon of hypothetical early Pan, inspired by living chimpanzees and bonobos; anatomy unknown':`${t.name} ${t.illustrationType==='cartoon'?'stylized cartoon':'interpretive'} reconstruction walking to the right`):'';return `<img src="${esc(t.image)}?v=20261001-final" alt="${esc(alt)}" draggable="false">`;}
 function speculation(t){return t.status==='hypothetical'?'<span class="speculative-caption">Speculative cartoon</span>':'';}
 for(const t of taxa){const b=document.createElement('button');b.type='button';b.className=`taxon ${t.status}`;b.dataset.taxon=t.id;b.setAttribute('aria-label',`${t.name}, ${dateText(t)}. ${t.status==='hypothetical'?'Speculative cartoon. ':''}${t.placement==='uncertain'?'Uncertain placement. ':''}Open field notes.`);b.setAttribute('aria-pressed','false');b.innerHTML=`${figure(t)}<span class="taxon-name">${esc(t.shortName||t.name)}</span>${speculation(t)}<span class="taxon-date"><i class="status-icon"></i>${esc(t.status==='hypothetical'?'Undated · hypothetical':dateText(t))}</span>`;layer.appendChild(b);elements.set(t.id,b);}
 $('taxon-select').innerHTML=taxa.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('');
