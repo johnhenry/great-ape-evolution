@@ -7,7 +7,7 @@ const scene=$('scene'), svg=$('tree'), layer=$('billboards');
 const NS='http://www.w3.org/2000/svg';
 const colors={pongine:'#a06535',gorillin:'#627b3e',panin:'#416f8b',hominin:'#934958'};
 const groupNames={pongine:'Orangutan relatives',gorillin:'Gorilla relatives',panin:'Pan relatives',hominin:'Human relatives'};
-const state={angle:0,spread:.50,auto:false,view:'depth',scale:'expanded',selected:'sapiens',drag:null,selectionCount:0};
+const state={angle:0,spread:.50,auto:false,view:'depth',scale:'expanded',selected:'sapiens',visibleGroups:new Set(Object.keys(colors)),drag:null,selectionCount:0};
 const angles={ankarapithecus:-2.8,sivapithecus:-2.48,gigantopithecus:-2.76,pongo:-2.5,chororapithecus:-1.48,gorilla:-1.25,'early-pan':-.53,chimpanzee:-.35,bonobo:.35,sahelanthropus:.85,orrorin:1.1,ardipithecus:1.3,afarensis:1.65,africanus:1.38,paranthropus:1.15,habilis:1.85,erectus:2.25,heidelbergensis:1.65,neanderthalensis:1.1,denisovan:2.45,sapiens:1.75};
 let width=1000,height=790,dirty=true,lastFrame=0,lastGesture=null;
 const elements=new Map();
@@ -43,8 +43,10 @@ function showLineage(){
   syncLineageScroll();
 }
 function syncLineageScroll(){const box=document.querySelector('.lineage-scroll'),max=box.scrollWidth-box.clientWidth;$('lineage-scroll-hint').hidden=max<=1;box.scrollLeft=max;}
-function select(id){if(!elements.has(id))return;state.selected=id;state.selectionCount++;showDetail();showLineage();dirty=true;if(innerWidth<=1250)$('lineage').scrollIntoView({block:'start',behavior:'instant'});}
-function render(){dirty=false;svg.replaceChildren();$('timeline').replaceChildren();svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
+function select(id){if(!elements.has(id))return;state.selected=id;state.visibleGroups.add(taxa.find(t=>t.id===id).group);syncLineageToggles();state.selectionCount++;showDetail();showLineage();dirty=true;if(innerWidth<=1250)$('lineage').scrollIntoView({block:'start',behavior:'instant'});}
+function syncLineageToggles(){for(const button of document.querySelectorAll('[data-lineage-toggle]'))button.setAttribute('aria-pressed',String(state.visibleGroups.has(button.dataset.lineageToggle)));}
+for(const button of document.querySelectorAll('[data-lineage-toggle]'))button.addEventListener('click',()=>{const group=button.dataset.lineageToggle;if(state.visibleGroups.has(group))state.visibleGroups.delete(group);else state.visibleGroups.add(group);syncLineageToggles();dirty=true;});
+function render(){dirty=false;$('empty-tree').hidden=state.visibleGroups.size>0;svg.replaceChildren();$('timeline').replaceChildren();svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
 // The reference timeline remains fixed; perspective only changes the projected tree.
 const root=point(16,0);svgEl('line',{x1:root.x,y1:root.y,x2:axisX(0),y2:root.y,stroke:'#c8d1c2','stroke-width':1,'stroke-dasharray':'2 7'});
 svgEl('line',{x1:50,y1:height-58,x2:axisX(0),y2:height-58,stroke:'#bdc9b8','stroke-width':1});
@@ -54,11 +56,11 @@ const segments={pongine:[[16,0],[0,-2.5]],gorillin:[[9,-.6],[0,-1.25]],panin:[[6
 const branches=[{a:[16,0],b:[0,-2.5],g:'pongine'},{a:[16,0],b:[9,-.6],g:null},{a:[9,-.6],b:[0,-1.25],g:'gorillin'},{a:[9,-.6],b:[6.5,.5],g:null},{a:[6.5,.5],b:[2,0],g:'panin'},{a:[2,0],b:[0,-.35],g:'panin'},{a:[2,0],b:[0,.35],g:'panin'},{a:[6.5,.5],b:[0,1.75],g:'hominin'}];
 const archaicStart=[.7,branchTheta(...segments.hominin,.7)],archaicSplit=[.4,1.82];
 branches.push({a:archaicStart,b:archaicSplit,g:'hominin'},{a:archaicSplit,b:[.12,angles.neanderthalensis],g:'hominin'},{a:archaicSplit,b:[.15,angles.denisovan],g:'hominin'});
-branches.sort((a,b)=>point(a.b[0],a.b[1]).z-point(b.b[0],b.b[1]).z);for(const b of branches){const p=point(b.b[0],b.b[1]);pathBetween(...b.a,...b.b,{stroke:b.g?colors[b.g]:'#8c9c87','stroke-width':b.g?2.1:1.7,opacity:.4+(p.depth+1)*.28});}
+branches.sort((a,b)=>point(a.b[0],a.b[1]).z-point(b.b[0],b.b[1]).z);for(const b of branches){if(b.g?!state.visibleGroups.has(b.g):!(b.b[0]===9?['gorillin','panin','hominin']:['panin','hominin']).some(g=>state.visibleGroups.has(g)))continue;const p=point(b.b[0],b.b[1]);pathBetween(...b.a,...b.b,{'data-lineage-group':b.g||'shared',stroke:b.g?colors[b.g]:'#8c9c87','stroke-width':b.g?2.1:1.7,opacity:.4+(p.depth+1)*.28});}
 const cards=[];
-for(const t of taxa){const p=point(t.anchorMa??4,angles[t.id]??1.7),b=elements.get(t.id);const size=state.view==='depth'?p.scale:1,cardW=(b.offsetWidth||138)*size,cardH=(b.offsetHeight||123)*size;const extant=t.status==='living';if(!extant){let attachMa=t.id==='gigantopithecus'?11:Math.min(15.8,(t.startMa??4)+Math.max(.3,(t.startMa??4)*.13));let segment=segments[t.group];if(t.id==='sahelanthropus'||t.id==='orrorin'){attachMa=8.1;segment=segments.shared;}attachMa=Math.min(attachMa,segment[0][0]);const theta=branchTheta(...segment,attachMa);if(!['neanderthalensis','denisovan'].includes(t.id))pathBetween(attachMa,theta,t.anchorMa??4,angles[t.id],{stroke:colors[t.group],'stroke-width':1.4,'stroke-dasharray':'4 5',opacity:.63});}
+for(const t of taxa){const b=elements.get(t.id);b.hidden=!state.visibleGroups.has(t.group);if(b.hidden)continue;const p=point(t.anchorMa??4,angles[t.id]??1.7);const size=state.view==='depth'?p.scale:1,cardW=(b.offsetWidth||138)*size,cardH=(b.offsetHeight||123)*size;const extant=t.status==='living';if(!extant){let attachMa=t.id==='gigantopithecus'?11:Math.min(15.8,(t.startMa??4)+Math.max(.3,(t.startMa??4)*.13));let segment=segments[t.group];if(t.id==='sahelanthropus'||t.id==='orrorin'){attachMa=8.1;segment=segments.shared;}attachMa=Math.min(attachMa,segment[0][0]);const theta=branchTheta(...segment,attachMa);if(!['neanderthalensis','denisovan'].includes(t.id))pathBetween(attachMa,theta,t.anchorMa??4,angles[t.id],{'data-lineage-group':t.group,stroke:colors[t.group],'stroke-width':1.4,'stroke-dasharray':'4 5',opacity:.63});}
 // Ranges are time intervals, not branches asserting ancestry.
-if(!extant&&t.status!=='hypothetical'){const start=point(t.startMa,angles[t.id]),end=point(t.endMa,angles[t.id]);svgEl('path',{d:`M ${start.x} ${start.y} L ${end.x} ${end.y}`,stroke:colors[t.group],'stroke-width':4,opacity:.13,'stroke-linecap':'round'});}
+if(!extant&&t.status!=='hypothetical'){const start=point(t.startMa,angles[t.id]),end=point(t.endMa,angles[t.id]);svgEl('path',{'data-lineage-group':t.group,d:`M ${start.x} ${start.y} L ${end.x} ${end.y}`,stroke:colors[t.group],'stroke-width':4,opacity:.13,'stroke-linecap':'round'});}
 cards.push({t,b,p,size,w:cardW,h:cardH,x:p.x-cardW/2,y:p.y-cardH-10,desired:p.y-cardH-10});}
 // Optional reading layout separates cards without moving their underlying 3D nodes.
 if(state.view==='spread'){
@@ -77,7 +79,7 @@ for(let row=0;row<rows;row++)for(let col=0;col<cols;col++)slots.push({x:6+col*(w
 for(const c of cards){const tx=c.p.x-c.w/2,ty=c.desired;slots.sort((a,b)=>(a.x-tx)**2*2+(a.y-ty)**2-((b.x-tx)**2*2+(b.y-ty)**2));const slot=slots.shift();if(slot){c.x=slot.x;c.y=slot.y;}}
 }
 }
-for(const c of cards){const {t,b,p}=c;svgEl('line',{x1:p.x,y1:p.y,x2:c.x+c.w/2,y2:c.y+c.h-7,stroke:colors[t.group],'stroke-width':.7,opacity:.4});svgEl('circle',{cx:p.x,cy:p.y,r:state.selected===t.id?4.8:3.2,fill:t.status==='living'?colors[t.group]:'#f7f8f3',stroke:colors[t.group],'stroke-width':1.5});b.style.transform=`translate(${c.x.toFixed(1)}px, ${c.y.toFixed(1)}px) scale(${c.size.toFixed(4)})`;b.style.zIndex=String(Math.round(1000+p.z));b.style.opacity=String(state.view==='depth'?.58+(p.depth+1)*.21:1);b.dataset.depth=p.depth.toFixed(4);b.dataset.scale=c.size.toFixed(4);b.dataset.nodeX=p.x.toFixed(2);b.dataset.nodeY=p.y.toFixed(2);}
+for(const c of cards){const {t,b,p}=c;svgEl('line',{'data-lineage-group':t.group,x1:p.x,y1:p.y,x2:c.x+c.w/2,y2:c.y+c.h-7,stroke:colors[t.group],'stroke-width':.7,opacity:.4});svgEl('circle',{'data-lineage-group':t.group,cx:p.x,cy:p.y,r:state.selected===t.id?4.8:3.2,fill:t.status==='living'?colors[t.group]:'#f7f8f3',stroke:colors[t.group],'stroke-width':1.5});b.style.transform=`translate(${c.x.toFixed(1)}px, ${c.y.toFixed(1)}px) scale(${c.size.toFixed(4)})`;b.style.zIndex=String(Math.round(1000+p.z));b.style.opacity=String(state.view==='depth'?.58+(p.depth+1)*.21:1);b.dataset.depth=p.depth.toFixed(4);b.dataset.scale=c.size.toFixed(4);b.dataset.nodeX=p.x.toFixed(2);b.dataset.nodeY=p.y.toFixed(2);}
 svgEl('circle',{cx:root.x,cy:root.y,r:4,fill:'#203830'});$('angle-display').textContent=`${Math.round(((state.angle*180/Math.PI)%360+360)%360)%360}°`;syncPan();}
 function rotate(delta){state.angle+=delta;dirty=true;}
 function setAuto(value){state.auto=value;$('auto-rotate').setAttribute('aria-pressed',String(value));$('auto-rotate').textContent=value?'Pause rotation':'Auto-rotate';}
@@ -97,6 +99,6 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');reduced.addEventLis
 document.addEventListener('visibilitychange',()=>{lastFrame=0;});
 function frame(now){const dt=lastFrame?Math.min(50,now-lastFrame):0;lastFrame=now;if(state.auto&&!state.drag&&!document.hidden){rotate(dt*.00011);}if(dirty)render();requestAnimationFrame(frame);}scene.dataset.view=state.view;showDetail();showLineage();requestAnimationFrame(frame);
 // Small public interface for reproducible interaction verification and supported browser agents.
-window.apeExplorer={getState:()=>({angle:state.angle,spread:state.spread,auto:state.auto,view:state.view,scale:state.scale,selected:state.selected,dragging:!!state.drag,selectionCount:state.selectionCount}),selectTaxon:select};
+window.apeExplorer={getState:()=>({angle:state.angle,spread:state.spread,auto:state.auto,view:state.view,scale:state.scale,visibleGroups:[...state.visibleGroups],selected:state.selected,dragging:!!state.drag,selectionCount:state.selectionCount}),selectTaxon:select};
 if(document.modelContext?.registerTool){try{Promise.resolve(document.modelContext.registerTool({name:'select_ape_taxon',title:'Explore an ape relative',description:'Select a taxon in the evolutionary tree and display its evidence and reconstruction notes.',inputSchema:{type:'object',properties:{taxonId:{type:'string',enum:taxa.map(t=>t.id)}},required:['taxonId'],additionalProperties:false},annotations:{readOnlyHint:false,untrustedContentHint:false},execute:async input=>{if(!input||typeof input.taxonId!=='string'||!elements.has(input.taxonId))throw new Error('Unknown taxonId');select(input.taxonId);return{selected:state.selected};}})).catch(()=>{});}catch{}}
 })();
