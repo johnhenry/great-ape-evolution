@@ -7,7 +7,7 @@ const scene=$('scene'), svg=$('tree'), layer=$('billboards');
 const NS='http://www.w3.org/2000/svg';
 const colors={pongine:'#a06535',gorillin:'#627b3e',panin:'#416f8b',hominin:'#934958'};
 const groupNames={pongine:'Orangutan relatives',gorillin:'Gorilla relatives',panin:'Pan relatives',hominin:'Human relatives'};
-const state={angle:0,spread:.82,auto:false,view:'depth',scale:'expanded',selected:'sapiens',drag:null,selectionCount:0};
+const state={angle:0,spread:.50,auto:false,view:'depth',scale:'expanded',selected:'sapiens',drag:null,selectionCount:0};
 const angles={ankarapithecus:-2.8,sivapithecus:-2.48,gigantopithecus:-2.76,pongo:-2.5,chororapithecus:-1.48,gorilla:-1.25,'early-pan':-.53,chimpanzee:-.35,bonobo:.35,sahelanthropus:.85,orrorin:1.1,ardipithecus:1.3,afarensis:1.65,africanus:1.38,paranthropus:1.15,habilis:1.85,erectus:2.25,heidelbergensis:1.65,neanderthalensis:1.1,denisovan:2.45,sapiens:1.75};
 let width=1000,height=790,dirty=true,lastFrame=0,lastGesture=null;
 const elements=new Map();
