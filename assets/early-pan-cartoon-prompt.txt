@@ -1,0 +1,9 @@
+Created with the built-in image_gen tool. This is a speculative cartoon, not a fossil-based reconstruction.
+
+Use case: scientific-educational
+Asset type: single transparent PNG cartoon cutout for an educational great-ape tree.
+Subject: one explicitly hypothetical early Pan ape, inspired loosely by shared chimpanzee and bonobo traits. This is a schematic visual extrapolation, not a reconstructed fossil animal; its posture, body, and coat are conjectural.
+Composition: whole body in clear side profile walking to the RIGHT, natural ape quadrupedal terrestrial posture, long arms, grasping feet, no tail, modest chimpanzee/bonobo-like muzzle, dark brown coat. Entire animal visible, single figure, generous clear margin around all extremities.
+Style: friendly editorial cartoon, clearly cartoonish rather than photorealistic, clear dark outlines, simple muted watercolor/cel shading.
+Background: genuinely transparent with actual alpha, clean cutout edges.
+Avoid: clothes, text, labels, question marks, scenery, floor, ground, shadows, frame, extra figures, photorealism.
