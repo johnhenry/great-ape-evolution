@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Great Ape Evolution — A branching history</title>
+<meta name="description" content="An interactive evolutionary tree wrapped around an invisible cone. Explore living great apes and fossil relatives, approximate dates, and uncertainty.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d332e'/%3E%3Cpath d='M5 16L27 5M5 16H27M5 16L27 27' stroke='%23ddb976' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"><script defer src="taxa.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header class="masthead"><div class="brandmark" aria-hidden="true"><svg viewBox="0 0 42 42"><path d="M5 21L36 7M5 21H36M5 21L36 35"/><circle cx="36" cy="7" r="3"/><circle cx="36" cy="21" r="3"/><circle cx="36" cy="35" r="3"/></svg></div><div><p class="eyebrow">THE HUMAN FAMILY, IN PERSPECTIVE</p><h1>Great Ape Evolution</h1></div><a class="method-link" href="#reading">How to read this tree</a></header>
+<main>
+<section class="explorer" aria-label="Interactive evolutionary tree">
+<div class="workspace">
+<div class="view-heading"><div><h2>A branching history</h2><p>Turn the tree. Explore our relatives.</p></div><div class="lineage-key" aria-label="Lineage colors"><span class="pongine">Orangutan relatives</span><span class="gorillin">Gorilla relatives</span><span class="panin">Pan relatives</span><span class="hominin">Human relatives</span></div></div>
+<div class="controls" aria-label="Tree controls">
+<div class="rotation-controls"><button id="rotate-left" type="button" aria-label="Rotate left around the time axis" title="Rotate left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8V3m0 5h5M5 8a8 8 0 1 1-1 8"/></svg><span>Rotate left</span></button><button id="auto-rotate" type="button" aria-pressed="false">Auto-rotate</button><button id="rotate-right" type="button" aria-label="Rotate right around the time axis" title="Rotate right"><span>Rotate right</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8V3m0 5h-5m5 0a8 8 0 1 0 1 8"/></svg></button></div>
+<label class="spread-control" for="spread">Branch spread <input id="spread" type="range" min="45" max="100" value="82"><output id="spread-value" for="spread">82%</output></label>
+<label class="scale-control" for="time-scale">Time scale <select id="time-scale"><option value="expanded">Recent past expanded</option><option value="linear">Linear</option></select></label>
+</div>
+<label class="pan-control" hidden for="time-pan"><span>Earlier</span><input type="range" id="time-pan" min="0" max="100" value="0" aria-label="Move the timeline from earlier to later"><span>Later</span></label>
+<div class="scene-scroll"><div id="scene" tabindex="0" role="group" aria-label="Evolutionary cone. Drag left or right to rotate, or use left and right arrow keys. Select a species to read details." aria-describedby="scene-hint"><svg id="tree" aria-hidden="true"></svg><div id="billboards"></div><div id="timeline" aria-hidden="true"></div><div class="origin-caption">Shared great-ape<br>ancestry</div><div class="scene-meta"><span id="angle-display">0°</span> <span>around the time axis</span></div></div></div>
+<div class="scene-footer"><p id="scene-hint">Drag horizontally to turn · tap a figure to explore · keyboard: focus tree, then ← / →</p><div class="evidence-key"><span><i class="solid-line"></i>Established broad lineage</span><span><i class="dashed-line"></i>Uncertain placement</span><span><i class="living-dot"></i>Living</span><span><i class="extinct-dot"></i>Extinct</span></div></div>
+</div>
+<aside id="details" aria-labelledby="detail-name"><div class="detail-top"><a class="back-to-tree" href="#scene">Back to tree</a><p class="eyebrow">FIELD NOTES</p><label for="taxon-select" class="sr-only">Choose any taxon</label><select id="taxon-select" aria-label="Choose any taxon"></select></div><div id="detail-content" aria-live="polite"></div></aside>
+</section>
+<section id="reading" class="reading"><div><p class="eyebrow">READING THE TREE</p><h2>Many branches.<br>One shared history.</h2></div><div><p>Time runs from the cone’s point at the left toward the present at the right. Branches wrap around its invisible surface. Rotation changes your view; it does not change ancestry. Figures and labels always face you.</p><p>The default scale expands the recent past so close relatives have room. Switch to <strong>Linear</strong> for proportional time. Fine leader lines connect displaced labels to their exact plotted nodes. Figure sizes are for readability, not body-size comparisons.</p></div><div><p>Solid branches show broadly supported major relationships, including the Neanderthal–Denisovan sister group. Dashed fossil attachments are hypotheses, not claims of direct ancestry. Dates and divergence points are approximate; this is a selective tree, not a complete catalogue.</p><p>Reconstructions are AI-generated educational interpretations. Soft tissue, hair, color, and sometimes posture are unknown. Clothing in the illustrations is an artistic modesty convention, not evidence of garments. Early <em>Pan</em> is explicitly hypothetical. Neanderthals, Denisovans, and <em>H. sapiens</em> also interbred; this simplified tree does not depict gene flow.</p></div></section>
+<details class="sources"><summary>Scientific sources & reconstruction notes</summary><div id="sources-list"></div><p>Illustrations created individually with the built-in image-generation tool. Every reconstruction has a taxon-specific uncertainty note in Field Notes. <a href="assets/prompt-manifest.json" target="_blank" rel="noopener">View illustration prompts</a>.</p></details>
+<footer class="page-footer"><span>GREAT APE EVOLUTION</span><span>A selective, approximate view of the family Hominidae</span></footer>
+</main>
+<noscript><p>This explorer needs JavaScript enabled to display the tree.</p></noscript>
+</body></html>
