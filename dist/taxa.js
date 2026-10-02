@@ -10,8 +10,8 @@ window.TAXA = [
     location: 'Central Anatolia, Türkiye',
     summary: 'A Miocene great ape represented mainly by skull, jaw and tooth material. It combines features unlike those of any living ape.',
     uncertainty: 'Shown near pongines as one hypothesis. Published interpretations also place it outside the living great-ape crown; it is not a demonstrated orangutan ancestor. The date represents the fossil locality, not a complete species duration.',
-    reconstruction: 'A bold cartoon with exaggerated facial features. Highly interpretive whole body and walking pose; cranial evidence constrains the face more than the limbs or coat.',
-    sourceIds: ['ankara1996', 'miocene2023', 'ankaraAge'], image: 'assets/ankarapithecus-cartoon.png', illustrationType: 'cartoon'
+    reconstruction: 'Highly interpretive whole body and walking pose; cranial evidence constrains the face more than the limbs or coat.',
+    sourceIds: ['ankara1996', 'miocene2023', 'ankaraAge'], image: 'assets/ankarapithecus.png'
   },
   {
     id: 'sivapithecus', name: 'Sivapithecus spp.', shortName: 'Sivapithecus', group: 'pongine',
@@ -28,8 +28,8 @@ window.TAXA = [
     location: 'Southern China',
     summary: 'A very large extinct pongine known chiefly from teeth and mandibles. Ancient enamel proteins support a relationship with the orangutan branch.',
     uncertainty: 'The youngest dated occurrence is about 255 ka; the estimated extinction window is 295–215 ka. Indopithecus giganteus is a separate, older South Asian taxon, not another name for G. blacki.',
-    reconstruction: 'A deliberately simplified cartoon. Body size, posture, limb proportions and coat are especially speculative because a diagnostic body skeleton is unknown. Figure sizes are not to scale.',
-    sourceIds: ['giga2024', 'giga2019', 'gigaTaxonomy'], image: 'assets/gigantopithecus-cartoon.png', illustrationType: 'cartoon'
+    reconstruction: 'Body size, posture, limb proportions and coat are especially speculative because a diagnostic body skeleton is unknown. Figure sizes are not to scale.',
+    sourceIds: ['giga2024', 'giga2019', 'gigaTaxonomy'], image: 'assets/gigantopithecus.png'
   },
   {
     id: 'pongo', name: 'Pongo spp. / orangutans', shortName: 'Orangutan', group: 'pongine',
@@ -46,8 +46,8 @@ window.TAXA = [
     location: 'Chorora Formation, Ethiopia',
     summary: 'An approximately eight-million-year-old ape known from a small sample of teeth with gorilla-like chewing adaptations.',
     uncertainty: 'A stem-gorilla affinity has been proposed, but dental similarity can evolve independently. It is not an established direct gorilla ancestor; older 10–10.5 Ma dates were revised.',
-    reconstruction: 'A generalized cartoon ape, not a fossil-established likeness. Very speculative body, head outline, coat and gait. The teeth do not establish a gorilla-shaped skeleton.',
-    sourceIds: ['chorora2016'], image: 'assets/chororapithecus-cartoon.png', illustrationType: 'cartoon'
+    reconstruction: 'Very speculative body, head outline, coat and gait. The teeth do not establish a gorilla-shaped skeleton.',
+    sourceIds: ['chorora2016'], image: 'assets/chororapithecus.png'
   },
   {
     id: 'gorilla', name: 'Gorilla spp.', shortName: 'Gorilla', group: 'gorillin',
@@ -73,8 +73,8 @@ window.TAXA = [
     location: 'Tugen Hills, Kenya',
     summary: 'A sparsely known early hominin candidate. Its femoral anatomy supports some bipedal capability, while other anatomy is consistent with climbing.',
     uncertainty: 'The fossil sample is limited. Habitual gait, relationships to other early hominins and direct ancestry are unresolved.',
-    reconstruction: 'A stylized cartoon with exaggerated head and eyes. Face, coat and much of the body are conjectural; a walking pose should not imply a fully modern human stride.',
-    sourceIds: ['orrorinSI'], image: 'assets/orrorin-cartoon.png', illustrationType: 'cartoon'
+    reconstruction: 'Face, coat and much of the body are conjectural; a walking pose should not imply a fully modern human stride.',
+    sourceIds: ['orrorinSI'], image: 'assets/orrorin.png'
   },
   {
     id: 'ardipithecus', name: 'Ardipithecus ramidus', shortName: 'Ardipithecus', group: 'hominin',
@@ -91,8 +91,8 @@ window.TAXA = [
     location: 'Kenya and Ethiopia, eastern Africa',
     summary: 'An early australopith with lower-leg anatomy supporting regular bipedal walking and forearms consistent with climbing. The 3.8-million-year-old MRD cranium preserves a small braincase and projecting face.',
     uncertainty: 'A close relationship to A. afarensis is widely proposed, but the two overlapped in time. The diagram does not establish simple replacement or a proven ancestor chain. Its relationship to Ardipithecus ramidus remains unresolved.',
-    reconstruction: 'A deliberately stylized cartoon informed by fossil cranial and limb anatomy. Exaggerated eyes and head simplify the figure; coat, color, facial soft tissues and the exact walking pose are artistic choices, not preserved evidence.',
-    sourceIds: ['anamensisSI', 'anamensis2019'], image: 'assets/anamensis-cartoon.png', illustrationType: 'cartoon'
+    reconstruction: 'A realistic-style interpretation informed by fossil cranial and limb anatomy. Coat, color, facial soft tissues and the exact walking pose are artistic choices, not preserved evidence.',
+    sourceIds: ['anamensisSI', 'anamensis2019'], image: 'assets/anamensis.png'
   },
   {
     id: 'afarensis', name: 'Australopithecus afarensis', shortName: 'A. afarensis', group: 'hominin',
